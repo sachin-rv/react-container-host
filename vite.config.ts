@@ -58,13 +58,22 @@ export default defineConfig({
         'react-router-dom': {
           singleton: true,
         },
+        'react-redux': {
+          singleton: true,
+        },
+        '@reduxjs/toolkit': {
+          singleton: true,
+        },
+        '@shop/shared-state': {
+          singleton: true,
+        },
       },
     }),
   ],
   resolve: {
     dedupe: ['react', 'react-dom', 'react-router-dom'],
   },
-  
+
   server: {
     port: 4000,
     strictPort: true,
