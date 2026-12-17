@@ -18,7 +18,7 @@ const ProductList = lazy(
 );
 
 const CartPage = lazy(
-  () => import('cart/CartPage')
+  () => import('cart/CartApp')
 );
 
 const Home = () => (
