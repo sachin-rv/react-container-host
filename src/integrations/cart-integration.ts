@@ -11,9 +11,27 @@ const STORAGE_KEY = 'shop-cart';
 
 function readCart(): CartItem[] {
   try {
-    return JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || '[]'
-    );
+    const data = localStorage.getItem(STORAGE_KEY);
+    if (!data) {
+      return [];
+    }
+
+    const storedCart: unknown = JSON.parse(data);
+
+    if (Array.isArray(storedCart)) {
+      return storedCart as CartItem[];
+    }
+
+    if (
+      typeof storedCart === 'object' &&
+      storedCart !== null &&
+      'items' in storedCart &&
+      Array.isArray(storedCart.items)
+    ) {
+      return storedCart.items as CartItem[];
+    }
+
+    return [];
   } catch {
     return [];
   }
@@ -22,7 +40,7 @@ function readCart(): CartItem[] {
 function writeCart(items: CartItem[]) {
   localStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify(items)
+    JSON.stringify({ items })
   );
 }
 
