@@ -1,5 +1,5 @@
 
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 
 import {
   BrowserRouter,
@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom';
 
 import './App.scss';
+import { initializeCartIntegration } from './integrations/cart-integration';
 
 const Header = lazy(() => import('header/Header'));
 
@@ -42,6 +43,8 @@ const NotFound = () => (
 );
 
 const App = () => {
+  useEffect(() => initializeCartIntegration(), []);
+
   return (
     <BrowserRouter>
 

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@module-federation/vite": "^1.26.0",
+    "@shop/shared-contracts": "file:../packages/shared-contracts/shop-shared-contracts-1.0.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
