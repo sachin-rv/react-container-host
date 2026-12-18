@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom';
 
 import './App.scss';
+import useCartCount from './hooks/useCartCount';
 
 const Header = lazy(() => import('header/Header'));
 
@@ -42,13 +43,14 @@ const NotFound = () => (
 );
 
 const App = () => {
+  const cartCount = useCartCount();
   return (
     <BrowserRouter>
 
       <div className="app-shell">
 
         <Suspense fallback={<div>Loading Header...</div>}>
-          <Header siteName="My Shop" />
+          <Header siteName="My Shop" cartCount={cartCount} />
         </Suspense>
 
         <main className="app-content">
